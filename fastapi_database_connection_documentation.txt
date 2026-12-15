@@ -1,0 +1,31 @@
+step 1 : create virtual environment
+python -m venv .venv
+
+step 2 : create requirements.txt
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+pydantic
+
+
+install -  pip install -r requirements.txt
+
+step 3 : activate virtual environment
+.venv\Scripts\activate.bat
+
+
+step 4 : create database.py
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker,declarative_base
+
+DATABASE_URL = "mysql+pymysql://root:14@prachu#2006@localhost/EmployeeDB"
+
+engine = create_engine(DATABASE_URL)
+
+sessionLocal = sessionmaker(
+                           autocommit=False,
+                           autoflush=False,
+                           bind=engine
+                           )
+Base = declarative_base

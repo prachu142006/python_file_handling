@@ -1,0 +1,49 @@
+#virtual enviornment
+python -m venv .venv
+.venv\Scripts\activate
+.venv\Scripts\activate.bat
+
+#running the application
+python manage.py runserver
+
+
+django-admin startproject ProjectName
+
+python -m pip install Django      # inside the project after cd cmd
+
+python manage.py startapp Namemembers
+python manage.py migrate
+python manage.py makemigrations Namemembers
+python manage.py sqlmigrate members 0001
+
+#open python shell
+python manage.py shell :
+	from members.models import Member #inside shell cmd
+
+	Member.objects.all()
+
+	member = Member(firstname='Amit', lastname='Singh')
+
+	member.save()
+
+	Member.objects.all().values()
+
+	from members.models import Member
+
+#Update
+ x= Member.objects.get(id=1)
+ x.firstname="sandesh"
+ x.save()
+ Member.objects.filter(id=1).values()
+
+#delete
+ x.delete()
+(1, {'members.Member': 1})
+Member.objects.all()
+
+Exit from python shell
+exit()
+
+#creating superuser
+
+python manage.py createsuperuser
